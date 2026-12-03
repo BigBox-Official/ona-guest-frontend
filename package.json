@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3001",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "next start -p 3001",
+    "lint": "eslint",
+    "generate:sdk:local": "openapi-ts",
+    "generate:sdk:staging": "OPENAPI_URL=https://test.ona.app/guest-api-docs/swagger/api-json openapi-ts",
+    "generate:sdk:prod": "OPENAPI_URL=https://api.onarsvp.com/guest-api-docs/swagger/api-json openapi-ts"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -14,14 +17,13 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@hey-api/openapi-ts": "^0.97.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
-    "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
 }

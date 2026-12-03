@@ -1,0 +1,37 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: #fbf6ec;
+  color: #1f1b16;
+  font-family: var(--f-body);
+}
+.title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(26px, 7vw, 36px);
+  line-height: 1.15;
+  max-inline-size: 20ch;
+}
+.events {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.link {
+  margin-block-start: 8px;
+  min-block-size: 48px;
+  display: inline-grid;
+  place-items: center;
+  padding-inline: 24px;
+  border-radius: 14px;
+  background: #1f1b16;
+  color: #fbf6ec;
+  font-weight: 700;
+  text-decoration: none;
+}

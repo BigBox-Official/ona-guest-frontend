@@ -1,0 +1,12 @@
+/* Base styles, ported from the prototype. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;transition:background .4s, color .4s}
+html.locked, html.locked body{overflow:hidden}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;font-optical-sizing:auto}
+p{margin:0}
+a{color:var(--accent-text)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

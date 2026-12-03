@@ -1,0 +1,35 @@
+/* Theme and palette tokens, ported from docs/reference/ona-guest-invite.html. DESIGN §2–§3. */
+:root, [data-ona-root]{
+  /* theme: woven (light) */
+  --bg:#FAF6EE; --surface:#FFFDF8; --text:#1F1B16; --muted:#6E6358; --line:#E6DCCB; --motif:#EFE6D6;
+  --support:#56664C; --scrim:rgba(31,27,22,.82);
+  /* palette: clay */
+  --accent:#B4532A; --accent-text:#9A4421; --gold:#D9A441;
+  --st1:#B4532A; --st2:#1F1B16; --st3:#D9A441; --st4:#E9DFCC; --st5:#7A8B6F; --st6:#8E3F1F;
+  /* type */
+  --f-display:"Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-body:"Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* spacing (4px base) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px; --s9:120px;
+  /* radii */
+  --r-tag:4px; --r-ctl:12px; --r-card:16px; --r-pill:999px;
+  --ease-out:cubic-bezier(.2,.7,.2,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px)); --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+[data-ona-palette="forest"]{
+  --accent:#4F6B45; --accent-text:#3F5A37; --gold:#C9A24B;
+  --st1:#4F6B45; --st3:#C9A24B; --st5:#6E4A5E; --st6:#2F4A35;
+}
+[data-ona-theme="indigo"]{
+  --bg:#141A33; --surface:#1C2346; --text:#F4EFE6; --muted:#B7B2C9; --line:#2E3760; --motif:#1C2445;
+  --support:#A9C79A; --scrim:rgba(15,20,48,.86);
+  --accent:#D9A441; --accent-text:#E3B65C; --gold:#D9A441;
+  --st1:#1E2A5A; --st2:#0F1430; --st3:#C9A24B; --st4:#F4EFE6; --st5:#3A4A8C; --st6:#B5643C;
+  color-scheme:dark;
+}
+[data-ona-theme="indigo"][data-ona-palette="forest"]{
+  --accent:#9DBB8E; --accent-text:#A9C79A; --gold:#9DBB8E;
+  --st3:#9DBB8E; --st6:#4F6B45;
+}
+

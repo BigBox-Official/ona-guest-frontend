@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated API client (npm run generate:sdk:*)
+/src/api/sdk/
+!.env.example
