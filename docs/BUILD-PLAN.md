@@ -47,6 +47,9 @@ The builder shows `/preview/{invitationId}?t=` in an iframe (web) or a WebView (
 - The host: Vercel (decided 4 Dec 2026; the container and Dockerfile were removed). Next needs a Node runtime for caching and image generation, which Vercel provides.
 - The main domain (the couple's side); `my-ona.link` is the guest side.
 
+## Brand mark (decided 4 Dec 2026)
+The Ona mark is **D, the three strips** (DESIGN §20). Guest pages use it only as the favicon (`docs/reference/brand/favicon.svg`, + 32 and 16 px PNGs, `apple-touch-icon.png`) and on Ona's own pages (the 404). **No Loom here:** the invitation's opening is the guest's one showpiece. The link preview images keep their own designs.
+
 ## Progress notes
 **Milestone 0 (3 Dec 2026), done, ready for review.**
 - Decisions (Niel): React and router cost accepted; Tailwind removed; port 3001; `@hey-api/openapi-ts` with the fetch client, `npm run generate:sdk:local|staging|prod`, output gitignored and generated in CI; CSP by nonce (Next's documented approach), decided in milestone 5 once it is tested against `cacheComponents`.
