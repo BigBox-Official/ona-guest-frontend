@@ -23,7 +23,7 @@ export function Strip({
   id: string; index: number; kicker: string; label: string; heading: string; lede?: string; children?: ReactNode;
 }) {
   return (
-    <section className="strip" id={id === 'rsvp' ? 'rsvp' : undefined} aria-labelledby={`${id}-h`}>
+    <section className="strip" id={id} aria-labelledby={`${id}-h`}>
       <span className="node" aria-hidden="true" />
       {id === 'rsvp' ? <Art markup={RSVP_MOTIF} /> : <Art markup={motif(index)} />}
       <div className="strip-head">
