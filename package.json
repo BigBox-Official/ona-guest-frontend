@@ -7,9 +7,10 @@
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
-    "generate:sdk:local": "openapi-ts",
-    "generate:sdk:staging": "OPENAPI_URL=https://test.ona.app/guest-api-docs/swagger/api-json openapi-ts",
-    "generate:sdk:prod": "OPENAPI_URL=https://api.onarsvp.com/guest-api-docs/swagger/api-json openapi-ts"
+    "generate:sdk:local": "node scripts/generate-sdk.mjs http://localhost:3000/guest-api-docs/swagger/api-json",
+    "generate:sdk:staging": "node scripts/generate-sdk.mjs https://test.ona.app/guest-api-docs/swagger/api-json",
+    "generate:sdk:prod": "node scripts/generate-sdk.mjs https://api.onarsvp.com/guest-api-docs/swagger/api-json",
+    "generate:sdk": "node scripts/generate-sdk.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
