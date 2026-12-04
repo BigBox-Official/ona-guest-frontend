@@ -1245,7 +1245,8 @@ textarea.input {
 }
 .choice-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Two side by side while they fit; stacked when the column is narrow (320 px, large text, zoom). */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
   gap: var(--s3);
 }
 .choice {
@@ -1929,4 +1930,25 @@ html:has(.cover) body {
 .label-line {
   display: block;
   font-weight: 600;
+}
+
+/* A step takes focus when it appears (so keyboard and screen-reader users land on it); it isn't a control. */
+.step:focus-visible {
+  outline: none;
+}
+
+/* The names take focus when the opening ends (so keyboard and screen-reader users keep their place); a heading isn't a control. */
+.names:focus-visible {
+  outline: none;
+}
+
+/* Long words (a name, a language's long word) wrap instead of pushing a column wider than the screen. */
+h1,
+h2,
+h3,
+.kicker,
+.choice,
+.person-head b,
+.diet-row b {
+  overflow-wrap: anywhere;
 }

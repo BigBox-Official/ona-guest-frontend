@@ -7,6 +7,8 @@ const API = process.env.API_INTERNAL_URL ?? 'http://localhost:3000';
 // 404 (CLAUDE.md invariant 6: same page, status and size). Open-link data is cached with fetch revalidation.
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // The link-preview image reads its TTF fonts from disk at request time; the tracer can't see that, so name them.
+  outputFileTracingIncludes: { '/i/**': ['./src/og-fonts/**'] },
   turbopack: { root: import.meta.dirname },
   poweredByHeader: false,
   // Guest pages: never send the link on (the token is in it), never indexed. Personal and edit pages are

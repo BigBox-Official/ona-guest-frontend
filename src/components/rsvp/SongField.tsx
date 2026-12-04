@@ -113,6 +113,13 @@ export function SongField({
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
+    // ARIA combobox: ArrowDown on a closed list with results reopens it, so Escape never strands the guest.
+    if (!open && e.key === 'ArrowDown' && hits !== null && query.trim().length >= 2 && text.trim() === query.trim()) {
+      e.preventDefault();
+      setOpen(true);
+      setActive(0);
+      return;
+    }
     if (!open) return;
     const n = options.length;
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive((active + 1) % n); }

@@ -71,4 +71,5 @@ npm run lint
 ```
 - The API must be running (`../ona-api`: `npm run start:dev`) with demo data (`npm run seed-demo` there: the Tolu & Marco wedding).
 - `npm run generate:sdk:local` (also `:staging`, `:prod`): regenerates `src/api/sdk/` from the guest OpenAPI document (gitignored; CI runs it before `next build`). Run it after `npm install` and whenever the API changes.
+- `generate:sdk:prod` reads the spec from the API's Vercel preview, which has deployment protection on: set `API_DOCS_BYPASS` (the API project's Protection Bypass for Automation secret) in the environment, and in Vercel's env vars for the build.
 - `API_INTERNAL_URL` (default `http://localhost:3000`): the API's address for server calls and the browser proxy.

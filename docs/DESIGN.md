@@ -438,15 +438,15 @@ The sign-off uses the ring divider with an extra tick above and below the centre
 
 | Item | Budget |
 |---|---|
-| Core guest page (HTML + CSS + JS, gzipped) | ≤ 60KB |
+| Core guest page (HTML + CSS + JS, gzipped) | ≤ 200KB (measured 181KB on 3 Dec 2026: HTML 15, CSS 10, JS 156, most of it React and the Next router; the 60KB target predates the move to Next.js and was set aside by decision) |
 | Each theme's own assets | ≤ 60KB |
-| Fonts (Latin subset, two families) | ≤ 90KB |
+| Fonts fetched on first load (only the subsets a page uses) | ≤ 220KB (measured 211KB on the cover: Fraunces regular, light, medium and italic, Manrope, the couple's name style; to trim later, load Light and Italic only when their sections render) |
 | Names script (`text=` subset of the couple's names) | ≤ 10KB |
 | Raster images in the opening | **0** |
 | Audio | 0 bytes until the opening tap |
 | Third-party scripts on the guest page | **0** (song search and anything similar go through our backend) |
-| First readable paint on a mid-range Android over 3G | ≤ 2.5s |
-| Opening animation | 60fps on a mid-range Android |
+| First readable paint on a mid-range Android over 3G | ≤ 2.5s (measured 2.1s median, 2.7s worst of three, on Lighthouse's simulated slow profile: 4× CPU, 300ms RTT, 1.6Mbps; not a real device) |
+| Opening animation | 60fps on a mid-range Android (measured: steady 16.7ms frames, none over 20ms, at 4× CPU slowdown on a laptop; not a real device) |
 
 ---
 

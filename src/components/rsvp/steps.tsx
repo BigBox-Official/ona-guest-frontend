@@ -26,7 +26,7 @@ export function GuestsStep({
   }
 
   return (
-    <fieldset className="step">
+    <fieldset className="step" tabIndex={-1}>
       <legend>Who&apos;s coming?</legend>
       <p className="hint">{hint}</p>
       <div className="person">
@@ -88,7 +88,7 @@ export function DietStep({ draft, set }: { draft: Draft; set: (p: Partial<Draft>
     set({ diet: { ...draft.diet, [key]: { ...(draft.diet[key] ?? emptyDiet()), ...patch } } });
 
   return (
-    <fieldset className="step">
+    <fieldset className="step" tabIndex={-1}>
       <legend>Any dietary needs?</legend>
       <p className="hint">Only add something if it applies. Everyone else is set to “No dietary needs”.</p>
       <div className="stack">

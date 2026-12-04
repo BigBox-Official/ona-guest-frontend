@@ -104,16 +104,23 @@ export function RsvpForm(p: RsvpFormProps) {
     }
   }
 
+  // A new step: focus moves to it (the control that was focused is gone), and its title scrolls into view.
+  function goTo(next: number) {
+    setIdx(next);
+    requestAnimationFrame(() => {
+      const step = document.querySelector<HTMLElement>('#rsvp-form .step');
+      step?.focus({ preventScroll: true });
+      step?.querySelector('legend')?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
+    });
+  }
+
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const problem = validate(step, draft, p.couple, asksContact);
     if (problem) return fail(problem.id, problem.message, problem.focus);
     setErrors({});
     if (!last) {
-      setIdx(idx + 1);
-      requestAnimationFrame(() =>
-        document.querySelector('#rsvp-form .step legend')?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }),
-      );
+      goTo(idx + 1);
       return;
     }
     void send();
@@ -179,7 +186,7 @@ export function RsvpForm(p: RsvpFormProps) {
       </div>
 
       {step === 'reply' && (
-        <fieldset className="step">
+        <fieldset className="step" tabIndex={-1}>
           <legend>Your reply</legend>
           <p className="quick">Takes about a minute</p>
           <div className="field">
@@ -252,7 +259,7 @@ export function RsvpForm(p: RsvpFormProps) {
       {step === 'diet' && <DietStep draft={draft} set={set} />}
 
       {step === 'song' && (
-        <fieldset className="step">
+        <fieldset className="step" tabIndex={-1}>
           <legend>{p.ask.song ? 'Get the dance floor going' : 'Anything to add?'}</legend>
           {p.ask.song && (
             <SongField
@@ -274,7 +281,7 @@ export function RsvpForm(p: RsvpFormProps) {
       )}
 
       <div className="nav">
-        {idx > 0 && <button type="button" className="btn ghost" onClick={() => { setErrors({}); setIdx(idx - 1); }}>Back</button>}
+        {idx > 0 && <button type="button" className="btn ghost" onClick={() => { setErrors({}); goTo(idx - 1); }}>Back</button>}
         <button type="submit" className="btn" disabled={sending}>{submitLabel}</button>
       </div>
     </form>

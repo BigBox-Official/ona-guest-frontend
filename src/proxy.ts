@@ -4,14 +4,12 @@ import { NextResponse, type NextRequest } from 'next/server';
  * The strict Content-Security-Policy (CLAUDE.md invariant 8: nothing third-party on a guest page).
  *
  * Scripts run only with this request's nonce ('strict-dynamic' lets those load Next's own chunks). Everything
- * else is our own origin, plus the audio origin(s) the couple's track is served from. Inline `style` attributes
+ * else is our own origin, plus audio from any https CDN. Inline `style` attributes
  * are allowed (components set CSS variables for colours); inline `<style>` and scripts are not.
  *
  * Every guest route is rendered per request, so a nonce costs nothing in caching (cacheComponents is off).
  */
 const app = new URL(process.env.APP_BASE_URL ?? 'http://localhost:4200').origin;
-// Where the music files live (Ona's own storage/CDN), comma separated. Empty: same origin only.
-const media = (process.env.GUEST_MEDIA_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 const dev = process.env.NODE_ENV === 'development';
 const https = (process.env.PUBLIC_BASE_URL ?? '').startsWith('https://');
 
@@ -26,7 +24,8 @@ export function proxy(request: NextRequest) {
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    `media-src 'self' ${media.join(' ')}`.trim(),
+    // Music is served from a CDN we don't pin: any https origin, audio only (a media element can't run script).
+    `media-src 'self' https:${dev ? ' http:' : ''}`,
     `connect-src 'self'${dev ? ' ws:' : ''}`,
     "object-src 'none'",
     "base-uri 'self'",

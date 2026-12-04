@@ -57,7 +57,7 @@ Please reply when done, listing what changed, so the guest app can regenerate (`
 
 ---
 
-## 7. Found in milestone 1 (3 Dec 2026): rules the guest app should not own. Items 1–4 DONE by ona-api (SDK regenerated, `temp-rules.ts` deleted). Item 5 (purge) open: route built here.
+## 7. Found in milestone 1 (3 Dec 2026): rules the guest app should not own. Items 1–4 DONE by ona-api (SDK regenerated, `temp-rules.ts` deleted). Item 5 (purge): wired by ona-api (3 Dec 2026, tested against a fake receiver); end-to-end test pending.
 
 The guest app copies these from `ona-api` for now, in one file (`src/lib/temp-rules.ts`), to be deleted when the API sends the result.
 
@@ -69,3 +69,7 @@ The guest app copies these from `ona-api` for now, in one file (`src/lib/temp-ru
 
 ## 8. Helper card needs the role (milestone 3)
 `GET /public/helpers/{token}/card` returns names, first name and events, but not the role. The API's old page titled contributors "Help with {couple}'s guest list" and co-hosts and planners "Join {couple}'s wedding on Ona". Please add `role` (`contributor | planner | cohost`) to `HelperInviteCardEntity` so the preview card can say the right thing. Until then `/h/{token}` says "Help with {couple}'s wedding" for everyone.
+
+## 9. Purge hook: what ona-api sends (3 Dec 2026)
+POST to `GUEST_REVALIDATE_URL` with `x-ona-revalidate: <GUEST_REVALIDATE_SECRET>` and `{ "tags": string[] }`; best effort, 2 s timeout, no redirects, non-2xx only logged. `open:{wedding}:{inv}` on publish, delete, access switch, and open-link create, change or delete. `wedding:{wedding}` on name or link-name change and suspend or lift, carrying the current slug and every old link name in one call. Not covered, so the 60 s cache stays: the event date passing, a party limit filling through replies, and an owner's account deletion or restore. Needs both env vars set (secret at least 32 characters; https in production).
+**To check end to end (Niel):** restart the guest dev server so it reads `.env.local`, restart the API so it reads `GUEST_REVALIDATE_*`, then publish or switch an access code and watch `POST /api/revalidate` answer 204.

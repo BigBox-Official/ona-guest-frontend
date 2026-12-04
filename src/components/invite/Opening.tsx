@@ -5,6 +5,7 @@ import { rsvpControllerOpenedBeaconV1 } from '@/api/sdk';
 import { noHeaders } from '@/api/client';
 import { Art } from '@/components/art';
 import { MEDALLION_RINGS, MUSIC_OFF, WEAVE_COVER_COUNT } from '@/components/art-data';
+import { readPreviewCommand, type PreviewOptions } from './preview';
 
 type Track = { title: string; version: string | null; opusUrl: string; aacUrl: string };
 
@@ -17,6 +18,8 @@ export type OpeningProps = {
   who: { greeting: string | null; plusOnes: string };
   initials: [string, string];
   music: Track | null;
+  /** Preview only: the builder's wishes (docs in ./preview.ts). A preview never takes focus. */
+  preview?: PreviewOptions;
 };
 
 const deviceId = () => {
@@ -38,8 +41,8 @@ const deviceId = () => {
  * (CLAUDE.md invariant 3), and the opened beacon fires from here, after the guest opens, never for
  * previews (invariant 2).
  */
-export function Opening({ mode, token, openLinkCode, couple, who, initials, music }: OpeningProps) {
-  const [phase, setPhase] = useState<'closed' | 'opening' | 'open'>('closed');
+export function Opening({ mode, token, openLinkCode, couple, who, initials, music, preview }: OpeningProps) {
+  const [phase, setPhase] = useState<'closed' | 'opening' | 'open'>(preview?.coverHidden ? 'open' : 'closed');
   const [playing, setPlaying] = useState(false);
   const [caption, setCaption] = useState('');
   const [captionOn, setCaptionOn] = useState(false);
@@ -52,8 +55,36 @@ export function Opening({ mode, token, openLinkCode, couple, who, initials, musi
   const nowPlaying = music ? `♪ Now playing: “${music.title}”${music.version ? `, ${music.version}` : ''}` : '';
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // While the cover is up it is a modal: the invitation underneath is inert (Tab can't reach it, a screen reader
+  // can't browse it) and Escape opens without music from wherever focus is. Both lift when the opening ends.
   useEffect(() => {
-    medallion.current?.focus({ preventScroll: true });
+    if (phase === 'open') return;
+    const cover = document.getElementById('cover');
+    const held: HTMLElement[] = [];
+    for (let node = cover; node && node !== document.body; node = node.parentElement) {
+      for (const sibling of node.parentElement?.children ?? []) {
+        if (sibling === node || !(sibling instanceof HTMLElement) || sibling.inert) continue;
+        if (['SCRIPT', 'STYLE', 'LINK', 'TEMPLATE'].includes(sibling.tagName)) continue;
+        sibling.inert = true;
+        held.push(sibling);
+      }
+    }
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && open(false);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      for (const el of held) el.inert = false;
+    };
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps -- `open` only reads `phase` and props
+
+  // Once the opening ends (and the invitation is no longer inert), focus moves to the names.
+  useEffect(() => {
+    if (phase === 'open' && mode !== 'preview') document.getElementById('hero-title')?.focus({ preventScroll: true });
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps -- `mode` never changes
+
+  useEffect(() => {
+    // A framed preview must not pull the keyboard out of the builder's fields.
+    if (mode !== 'preview') medallion.current?.focus({ preventScroll: true });
     // Pause when the page is hidden; resume when it's back and the guest hasn't muted.
     const onVisibility = () => {
       const a = audio.current;
@@ -63,7 +94,23 @@ export function Opening({ mode, token, openLinkCode, couple, who, initials, musi
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- `mode` never changes
+
+  // Preview only: the builder shows or hides the cover without reloading the page (only the framing app's messages count).
+  useEffect(() => {
+    if (!preview) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== window.parent || event.origin !== preview.parentOrigin) return;
+      const { cover } = readPreviewCommand(event.data) ?? {};
+      if (cover === 'hide') setPhase('open');
+      if (cover === 'show') {
+        if (audio.current) pause();
+        setPhase('closed');
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [preview]); // eslint-disable-line react-hooks/exhaustive-deps -- `pause` only touches refs and setters
 
   function say(text: string) {
     setCaption(text);
@@ -129,7 +176,6 @@ export function Opening({ mode, token, openLinkCode, couple, who, initials, musi
       () => {
         setPhase('open');
         if (started) say(nowPlaying);
-        document.getElementById('hero-title')?.focus({ preventScroll: true });
       },
       reduce() ? 260 : 1300,
     );
@@ -151,7 +197,6 @@ export function Opening({ mode, token, openLinkCode, couple, who, initials, musi
           role="dialog"
           aria-modal="true"
           aria-labelledby="cover-label"
-          onKeyDown={(e) => e.key === 'Escape' && open(false)}
         >
           <div className="weave" aria-hidden="true">
             {Array.from({ length: WEAVE_COVER_COUNT }, (_, i) => <i key={i} />)}

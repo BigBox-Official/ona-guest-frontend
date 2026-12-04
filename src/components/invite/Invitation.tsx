@@ -6,6 +6,8 @@ import { coupleOf, HERO_SUB, openLinkInvite, plusOnesCopy, startsAtOf } from '@/
 import { Frame, Names, WeaveBand } from './Frame';
 import { JourneyEffects } from './JourneyEffects';
 import { Opening } from './Opening';
+import { PreviewControls } from './PreviewControls';
+import type { PreviewOptions } from './preview';
 import { RsvpSection } from './RsvpSection';
 import { AsoebiSection, DaySection, DressSection, FaqSection, GiftsSection, StaySection, WhenSection, WhereSection } from './sections';
 
@@ -42,7 +44,7 @@ function Hero({ page }: { page: Page }) {
 function Signoff({ page }: { page: Page }) {
   const { nameA, nameB, emblem, event } = page.invitation;
   return (
-    <footer className="signoff">
+    <footer className="signoff" id="signoff">
       <svg className="emblem" viewBox="0 0 120 120" aria-hidden="true"><use href={`#em-${emblem ?? 'monogram'}`} /></svg>
       <Art markup={SIGNOFF_DIVIDER} />
       <p className="names">{nameA} <span className="amp-inline">&amp;</span> {nameB}</p>
@@ -53,7 +55,7 @@ function Signoff({ page }: { page: Page }) {
 }
 
 /** The live invitation: cover, hero, the journey of sections, the sign-off, music. */
-export function Invitation({ page, editToken }: { page: Page; editToken?: string }) {
+export function Invitation({ page, editToken, preview }: { page: Page; editToken?: string; preview?: PreviewOptions }) {
   const { invitation: inv } = page;
   const content = inv.content!;
   const startsAt = startsAtOf(page);
@@ -82,7 +84,9 @@ export function Invitation({ page, editToken }: { page: Page; editToken?: string
         who={{ greeting: page.greeting, plusOnes: plusOnesCopy(page.allowance ?? 0) }}
         initials={[initial(inv.nameA), initial(inv.nameB)]}
         music={page.music ?? null}
+        preview={page.mode === 'preview' ? preview : undefined}
       />
+      {page.mode === 'preview' && preview && <PreviewControls preview={preview} />}
       <div className="layout">
         <Hero page={page} />
         <main className="journey" id="journey">
