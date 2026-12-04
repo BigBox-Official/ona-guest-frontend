@@ -9,7 +9,7 @@
     "lint": "eslint",
     "generate:sdk:local": "openapi-ts",
     "generate:sdk:staging": "OPENAPI_URL=https://test.ona.app/guest-api-docs/swagger/api-json openapi-ts",
-    "generate:sdk:prod": "OPENAPI_URL=https://api.onarsvp.com/guest-api-docs/swagger/api-json openapi-ts"
+    "generate:sdk:prod": "OPENAPI_URL=https://ona-api-git-main-madebyraymond.vercel.app/guest-api-docs.json openapi-ts"
   },
   "dependencies": {
     "next": "16.5.0",
