@@ -5,6 +5,7 @@ import { ImageResponse } from 'next/og';
 import type { GuestPageOgEntity } from '@/api/sdk';
 import { dayMonth, longDate } from '@/lib/format';
 import { lookOf, NAME_STYLES, OG_SIZE } from '@/lib/og-look';
+import { ogText } from '@/lib/og-tones';
 
 /**
  * The link preview image (DESIGN §19.16): 1200 × 630, in the invitation's look and name style. Woven strips frame
@@ -22,13 +23,15 @@ const fonts = Promise.all([
   { name: 'Fraunces', data: frm, weight: 500 as const, style: 'normal' as const },
   { name: 'Fraunces', data: fri, weight: 400 as const, style: 'italic' as const },
   { name: 'Manrope', data: mb, weight: 700 as const, style: 'normal' as const },
-  // Same family, one file per script: the image falls back across them for tone marks.
-  { name: 'Great Vibes', data: g1, weight: 400 as const, style: 'normal' as const },
-  { name: 'Great Vibes', data: g2, weight: 400 as const, style: 'normal' as const },
+  // One file per script. The Vietnamese file is the family proper: it carries the dotted letters and the pre-composed tone-mark
+  // glyphs (scripts/build-og-tone-glyphs.py), and the renderer only looks in the first file of a family, so the others are listed
+  // under their own names and reached through the name's font list (`nameFamily` below), which falls back one name at a time.
   { name: 'Great Vibes', data: g3, weight: 400 as const, style: 'normal' as const },
-  { name: 'Pinyon Script', data: p1, weight: 400 as const, style: 'normal' as const },
-  { name: 'Pinyon Script', data: p2, weight: 400 as const, style: 'normal' as const },
+  { name: 'Great Vibes Latin', data: g1, weight: 400 as const, style: 'normal' as const },
+  { name: 'Great Vibes Ext', data: g2, weight: 400 as const, style: 'normal' as const },
   { name: 'Pinyon Script', data: p3, weight: 400 as const, style: 'normal' as const },
+  { name: 'Pinyon Script Latin', data: p1, weight: 400 as const, style: 'normal' as const },
+  { name: 'Pinyon Script Ext', data: p2, weight: 400 as const, style: 'normal' as const },
 ]);
 
 const CENTRE = 630; // the centre square
@@ -54,15 +57,16 @@ export async function renderOg(og: GuestPageOgEntity, cache: string): Promise<Im
   const ended = isEnded(og);
   const pill = pillOf(og);
   const when = [og.eventName, og.date && longDate(og.date)].filter(Boolean).join(' · ');
-  // NFC puts a base letter and its mark in one glyph where Unicode has one, which the name fonts can draw.
-  const nameA = og.nameA.normalize('NFC');
-  const nameB = og.nameB.normalize('NFC');
+  // NFC puts a base letter and its mark in one glyph where Unicode has one; the rest (Ẹ́, Ọ̀…) become the fonts' pre-composed glyphs.
+  const nameA = ogText(og.nameA);
+  const nameB = ogText(og.nameB);
   const base = Math.round(89 * style.scale);
   const fit = (width: number, chars: number) => Math.min(base, Math.floor(width / (chars * 0.42)));
   // Short names sit on one line; long ones stack, each shrunk to fit the centre square, so nothing runs into the strips.
   const oneLine = nameA.length + nameB.length + 3 <= 20;
   const size = fit(CENTRE - 60, nameA.length + nameB.length + 3);
   const stacked = fit(CENTRE - 60, Math.max(nameA.length, nameB.length));
+  const nameFamily = style.family === 'Fraunces' ? 'Fraunces' : `${style.family}, ${style.family} Latin, ${style.family} Ext`;
   const display = { fontFamily: 'Fraunces', display: 'flex' as const };
 
   return new ImageResponse(
@@ -80,7 +84,7 @@ export async function renderOg(og: GuestPageOgEntity, cache: string): Promise<Im
           <div
             style={{
               display: 'flex', flexDirection: oneLine ? 'row' : 'column', alignItems: oneLine ? 'baseline' : 'center', justifyContent: 'center',
-              fontFamily: style.family, fontStyle: style.italic ? 'italic' : 'normal', lineHeight: 1.15, whiteSpace: 'nowrap',
+              fontFamily: nameFamily, fontStyle: style.italic ? 'italic' : 'normal', lineHeight: 1.15, whiteSpace: 'nowrap',
               fontSize: oneLine ? size : stacked,
             }}
           >
