@@ -113,7 +113,7 @@ export function sharedDefs(monogram: string): SafeHtml {
 <pattern id="p-comb" width="18" height="22" patternUnits="userSpaceOnUse"><path d="M3 3v16M9 3v16M15 3v16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></pattern>
 <pattern id="p-lattice" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 0l28 28M28 0L0 28" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3" fill="currentColor"/></pattern>
 <pattern id="p-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2.4" fill="currentColor"/></pattern>
-<symbol id="em-monogram" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 8"/><circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="71" text-anchor="middle" fill="currentColor" style="font-family:Fraunces,Georgia,serif;font-style:italic;font-size:34px">${escapeHtml(monogram)}</text></symbol>
+<symbol id="em-monogram" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 8"/><circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="71" text-anchor="middle" fill="currentColor" style="font-family:Fraunces,Georgia,serif;font-style:italic;font-size:28px">${escapeHtml(monogram)}</text></symbol>
 <symbol id="em-rings" viewBox="0 0 120 120">${EMBLEM_ART.rings}</symbol>
 <symbol id="em-chapel" viewBox="0 0 120 120">${EMBLEM_ART.chapel}</symbol>
 <symbol id="em-mosque" viewBox="0 0 120 120">${EMBLEM_ART.mosque}</symbol>

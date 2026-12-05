@@ -49,7 +49,7 @@ function Signoff({ page }: { page: Page }) {
       <Art markup={SIGNOFF_DIVIDER} />
       <p className="names">{nameA} <span className="amp-inline">&amp;</span> {nameB}</p>
       {event?.date && <p className="date-line"><span>{numericDate(event.date)}</span></p>}
-      <p className="made">Invitation made with <b>Ọ̀nà</b></p>
+      <p className="made">Invitation made with <a>Ọ̀nà</a></p>
     </footer>
   );
 }
