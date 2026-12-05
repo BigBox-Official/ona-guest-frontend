@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { PREVIEW_READY_MESSAGE, readPreviewCommand, type PreviewOptions, type PreviewTarget } from './preview';
+import { PREVIEW_READY_MESSAGE, PREVIEW_TARGETS, readPreviewCommand, type PreviewOptions, type PreviewTarget } from './preview';
 
 /**
  * Scroll this page's own window with no animation, however its CSS scrolls. Not `scrollIntoView`: inside a frame it also scrolls the
@@ -9,9 +9,15 @@ import { PREVIEW_READY_MESSAGE, readPreviewCommand, type PreviewOptions, type Pr
  */
 function scrollToTarget(id: PreviewTarget | null | undefined) {
   if (!id) return;
-  const top = id === 'top' ? 0 : document.getElementById(id)?.getBoundingClientRect().top;
-  if (top === undefined) return;
-  window.scrollTo({ top: id === 'top' ? 0 : top + window.scrollY, behavior: 'instant' });
+  if (id === 'top') return void window.scrollTo({ top: 0, behavior: 'instant' });
+  // A section that is switched off (or empty) isn't on the page: go to where it would sit, which is the next section that is.
+  const from = PREVIEW_TARGETS.indexOf(id);
+  for (const candidate of PREVIEW_TARGETS.slice(from)) {
+    const el = candidate === 'top' ? null : document.getElementById(candidate);
+    if (!el) continue;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+    return;
+  }
 }
 
 /**
