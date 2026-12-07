@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { ErrorResponseDto } from '@/api/sdk';
 
-export type AlreadyState = { sentTo?: ErrorResponseDto['sentTo']; retryAfter?: number; at: number };
+export type AlreadyState = { message: string; sentTo?: ErrorResponseDto['sentTo']; retryAfter?: number; at: number };
 
 const COOLDOWN = 60; // seconds between sends: each message costs money, and the API limits it too
 
@@ -41,9 +41,9 @@ export function AlreadyReplied({
 
   const words = state.sentTo ? channelWords(state.sentTo) : null;
   const clock = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
-  const label = state.retryAfter
-    ? left > 0 ? `Try again in ${Math.ceil(left / 60)} min` : 'Send it again'
-    : left > 0 ? `Send it again · ${clock}` : 'Send it again';
+  // Without `sentTo` nothing went out: never say it did, and only offer another try if the API gave a wait.
+  const again = words ? 'Send it again' : 'Try again';
+  const label = left <= 0 ? again : state.retryAfter ? `Try again in ${Math.ceil(left / 60)} min` : `${again} · ${clock}`;
 
   return (
     <div className="already" role="status">
@@ -51,17 +51,21 @@ export function AlreadyReplied({
         <span className="already-check" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12.5 9.5 18 20 6" /></svg>
         </span>
-        <h3>{words ? `${words.what} has already replied` : 'This contact has already replied'}</h3>
         {words ? (
-          <p>We&apos;ve sent a link to change that reply {words.by} {words.to}.</p>
+          <>
+            <h3>{words.what} has already replied</h3>
+            <p>We&apos;ve sent a link to change that reply {words.by} {words.to}.</p>
+            <p className="small">Didn&apos;t get it? Check {words.where}, then try again {state.retryAfter ? 'later' : 'in a minute'}.</p>
+          </>
         ) : (
-          <p>We&apos;ve already sent a link to change that reply. Check your messages and email.</p>
+          <p>{state.message}</p>
         )}
-        <p className="small">Didn&apos;t get it? Check {words?.where ?? 'your messages'}, then try again {state.retryAfter ? 'later' : 'in a minute'}.</p>
       </div>
-      <button type="button" className="btn" disabled={left > 0 || resending} onClick={onResend}>{label}</button>
+      {(words || state.retryAfter) && (
+        <button type="button" className="btn" disabled={left > 0 || resending} onClick={onResend}>{label}</button>
+      )}
       <button type="button" className="btn ghost" onClick={onSomeoneElse}>Someone else in my family is replying</button>
-      <p className="small center">Questions? Ask {couple}.</p>
+      {words && <p className="small center">Questions? Ask {couple}.</p>}
     </div>
   );
 }

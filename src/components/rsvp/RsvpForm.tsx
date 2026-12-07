@@ -84,7 +84,7 @@ export function RsvpForm(p: RsvpFormProps) {
       const message = e.message ?? GENERIC;
       if (response?.status === 403 && e.code === 'LOCKED') return router.refresh(); // back to the code screen
       if (response?.status === 409 && e.code === 'ALREADY_REPLIED') {
-        setAlready({ sentTo: e.sentTo, retryAfter: e.retryAfter, at: Date.now() });
+        setAlready({ message, sentTo: e.sentTo, retryAfter: e.retryAfter, at: Date.now() });
         return;
       }
       if (response?.status === 409 && e.code === 'RSVP_CLOSED') return setClosed(message);

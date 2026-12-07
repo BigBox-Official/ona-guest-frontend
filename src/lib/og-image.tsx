@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import type { GuestPageOgEntity } from '@/api/sdk';
 import { dayMonth, longDate } from '@/lib/format';
+import { nameStyleFor } from '@/lib/name-style';
 import { lookOf, NAME_STYLES, OG_SIZE } from '@/lib/og-look';
 import { ogText } from '@/lib/og-tones';
 
@@ -53,7 +54,7 @@ const Strips = ({ colours }: { colours: readonly string[] }) => (
 
 export async function renderOg(og: GuestPageOgEntity, cache: string): Promise<ImageResponse> {
   const look = lookOf(og);
-  const style = NAME_STYLES[og.nameStyle];
+  const style = NAME_STYLES[nameStyleFor(og.nameStyle, og.nameA, og.nameB)];
   const ended = isEnded(og);
   const pill = pillOf(og);
   const when = [og.eventName, og.date && longDate(og.date)].filter(Boolean).join(' · ');

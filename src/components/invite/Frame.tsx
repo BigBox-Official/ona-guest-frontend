@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Page } from '@/lib/page';
 import { WEAVE_BAND_COUNT } from '@/components/art-data';
+import { nameStyleFor } from '@/lib/name-style';
 
 /** The invitation's own look: the theme, palette and name style from the page JSON, on a wrapper. */
 export function Frame({ invitation, children, className = '' }: { invitation: Page['invitation']; children: ReactNode; className?: string }) {
@@ -10,7 +11,7 @@ export function Frame({ invitation, children, className = '' }: { invitation: Pa
       data-ona-root=""
       data-ona-theme={invitation.theme}
       data-ona-palette={invitation.palette}
-      data-names={invitation.nameStyle}
+      data-names={nameStyleFor(invitation.nameStyle, invitation.nameA, invitation.nameB)}
     >
       {children}
     </div>

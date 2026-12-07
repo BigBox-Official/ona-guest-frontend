@@ -4,6 +4,7 @@ import { useState, type Ref } from 'react';
 import type { GuestReplyEntity } from '@/api/sdk';
 import { Art } from '@/components/art';
 import { DONE_MARK, FIELD_ICON } from '@/components/art-data';
+import { CopyButton } from '@/components/invite/CopyButton';
 import { SongArt } from './SongField';
 import { DIET_LABEL, type Ask } from './model';
 
@@ -29,6 +30,8 @@ export function Confirmation({
   const opensContact = mode === 'open' || mode === 'edit';
   const contact = reply.contact;
   const sentTo = reply.editLinkSentTo ?? [];
+  // A credential, given once, for a new open-link reply: shown and copied, never logged or stored.
+  const editLink = reply.editLink;
 
   const title = attending
     ? guests.length ? `You're on the list, party of ${guests.length + 1}` : "You're on the list"
@@ -92,9 +95,20 @@ export function Confirmation({
         </dl>
       )}
       {editLine && <p className="done-edit" aria-live="polite">{editLine}</p>}
-      <button type="button" className="link-btn" onClick={() => { if (!onChange()) setBlocked(true); }}>
-        Change my response
-      </button>
+      {editLink && (
+        <div className="edit-link">
+          <p>Save this private link to change your reply later. We only show it here.</p>
+          <a href={editLink}>{editLink}</a>
+          <CopyButton value={editLink} label="Copy link" className="btn small ghost" />
+        </div>
+      )}
+      {editLink ? (
+        <a className="link-btn" href={editLink}>Change my response</a>
+      ) : (
+        <button type="button" className="link-btn" onClick={() => { if (!onChange()) setBlocked(true); }}>
+          Change my response
+        </button>
+      )}
     </div>
   );
 }
