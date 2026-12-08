@@ -11,8 +11,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { '/i/**': ['./src/og-fonts/**'] },
   turbopack: { root: import.meta.dirname },
   poweredByHeader: false,
-  // Guest pages: never send the link on (the token is in it), never indexed. Personal and edit pages are
-  // private to the guest: no shared cache may keep them (CLAUDE.md invariant 5).
+  // Guest pages: never send the link on (the token is in it), never indexed. Personal, edit and helper pages are
+  // private (the token is a credential): no shared cache may keep them (CLAUDE.md invariant 5).
   async headers() {
     // The Content-Security-Policy (with its nonce and frame-ancestors) is set per request in src/proxy.ts.
     const guest = [
@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
       { source: '/i/:wedding/p/:token', headers: [...guest, priv] },
       { source: '/r/:path*', headers: [...guest, priv] },
       { source: '/preview/:path*', headers: [...guest, priv] },
-      { source: '/h/:path*', headers: [...guest] },
+      { source: '/h/:path*', headers: [...guest, priv] },
     ];
   },
   // Same origin for the guest's browser: the unlock cookie lands on this domain, no CORS.

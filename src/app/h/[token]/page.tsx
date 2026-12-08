@@ -21,7 +21,11 @@ const copy = (c: Awaited<ReturnType<typeof load>>) => {
   const couple = `${c.nameA} & ${c.nameB}`;
   return {
     title: `Help with ${couple}'s wedding`,
-    description: `${c.firstName ?? 'You'}, you've been asked to help. No app needed.`,
+    // A used or expired invite has no name or events, and nor may an open co-host or planner invite: stay neutral.
+    description:
+      !c.firstName && c.events.length === 0
+        ? 'Open this to see your invite.'
+        : `${c.firstName ?? 'Hey'}, you've been asked to help. Get started.`,
   };
 };
 
